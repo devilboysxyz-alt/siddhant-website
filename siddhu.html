@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>The Siddhant Show</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body,html{height:100%;font-family: 'Poppins', sans-serif;overflow:hidden;}
+
+    body{
+      background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+    }
+
+    /* Start screen */
+    #startScreen{
+      text-align:center;
+      animation: fadeIn 2s ease;
+    }
+    #startBtn{
+      padding:15px 40px;
+      font-size:22px;
+      border:none;
+      border-radius:50px;
+      cursor:pointer;
+      background:linear-gradient(90deg,#00f0ff,#ff3ecf);
+      color:#fff;
+      font-weight:600;
+      box-shadow:0 0 20px rgba(0,240,255,.5),0 0 30px rgba(255,62,207,.4);
+      transition:transform .3s;
+    }
+    #startBtn:hover{transform:scale(1.1)}
+
+    /* Show screen */
+    #showScreen{
+      display:none;
+      width:100%;
+      height:100%;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+      animation: fadeIn 2s ease;
+    }
+    h1{
+      font-size:48px;
+      margin-top:20%;
+      text-shadow:0 0 10px #00f0ff,0 0 20px #ff3ecf,0 0 40px #00f0ff;
+      animation: glow 2s infinite alternate;
+    }
+
+    /* floating decorations */
+    .star{
+      position:absolute;
+      width:8px;height:8px;
+      background:#fff;
+      border-radius:50%;
+      box-shadow:0 0 10px #fff;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes glow{from{text-shadow:0 0 10px #00f0ff}to{text-shadow:0 0 20px #ff3ecf,0 0 40px #00f0ff}}
+    @keyframes twinkle{
+      0%,100%{opacity:.2;transform:scale(.8)}
+      50%{opacity:1;transform:scale(1.3)}
+    }
+  </style>
+</head>
+<body>
+  <!-- First Screen -->
+  <div id="startScreen">
+    <button id="startBtn">⭐ Start The Siddhant Show ⭐</button>
+  </div>
+
+  <!-- Second Screen -->
+  <div id="showScreen">
+    <h1>✨ Welcome to Siddhant's World ✨</h1>
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+      <!-- यहाँ आप अपनी पसंद का mp3 लिंक डाल सकते हो -->
+      <source src="https://www.bensound.com/bensound-music/bensound-epic.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+
+  <script>
+    const startBtn=document.getElementById("startBtn");
+    const startScreen=document.getElementById("startScreen");
+    const showScreen=document.getElementById("showScreen");
+    const bgMusic=document.getElementById("bgMusic");
+
+    startBtn.addEventListener("click",()=>{
+      startScreen.style.display="none";
+      showScreen.style.display="block";
+
+      // play music
+      bgMusic.play();
+
+      // create random stars for decoration
+      for(let i=0;i<60;i++){
+        let star=document.createElement("div");
+        star.className="star";
+        star.style.left=Math.random()*100+"%";
+        star.style.top=Math.random()*100+"%";
+        star.style.animationDuration=(2+Math.random()*3)+"s";
+        showScreen.appendChild(star);
+      }
+    });
+  </script>
+</body>
+</html>
